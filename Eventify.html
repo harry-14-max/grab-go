@@ -1,0 +1,142 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Eventify</title>
+<meta name="claude:search" content="Eventify is a demo event discovery website with a hero, offers, search, category filters and a grid of events such as concerts, tech meetups, comedy and workshops. Visitors search, filter and open an event to see its details. Coral and indigo design with a ticket motif.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,750&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap">
+<style>
+/* Layout: header, hero with admission ticket, offer strip, search + chips, event card grid, footer */
+:root{--bg:#f6f5fb;--surface:#fff;--fg:#1e1b3a;--muted:#5e5a7a;--accent:#c7372f;--on:#fff;--tint:#e4e0fa;--line:#e1deee;
+--display:'Bricolage Grotesque',system-ui,sans-serif;--body:'DM Sans',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#100e1f;--surface:#1c1933;--fg:#efedf9;--muted:#aca7ca;--accent:#ff8078;--on:#26080a;--tint:#2c2752;--line:#343050;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#100e1f;--surface:#1c1933;--fg:#efedf9;--muted:#aca7ca;--accent:#ff8078;--on:#26080a;--tint:#2c2752;--line:#343050;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.6 var(--body)}
+.wrap{max-width:1120px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-weight:750;line-height:1.12;margin:0;text-wrap:balance}
+p{margin:0}a{color:inherit;text-decoration:none}
+header .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-block:18px}
+.logo,.brand{font:750 25px var(--display);color:var(--fg)}
+.logo span,.brand span{color:var(--accent)}
+nav{display:flex;gap:22px;flex-wrap:wrap;font-weight:600}
+nav a:hover{color:var(--accent)}
+.btn{font:700 15px var(--body);padding:11px 22px;border-radius:12px;border:1.5px solid var(--accent);background:var(--accent);color:var(--on);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:32px;align-items:center;background:var(--tint);border-radius:28px;padding:56px 44px}
+.eyebrow{font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.hero h1{font-size:clamp(34px,5vw,54px);margin:12px 0 16px}
+.hero p{max-width:48ch;margin-bottom:26px}
+.hero .btn{display:inline-block}
+.ticket{width:min(300px,100%);margin:auto;background:var(--accent);color:var(--on);border-radius:20px;transform:rotate(-5deg);
+-webkit-mask:radial-gradient(circle 15px at 0 68%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 15px at 100% 68%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 15px at 0 68%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 15px at 100% 68%,#0000 98%,#000) right/51% 100% no-repeat}
+.ticket div{padding:24px 28px}
+.ticket small{font-weight:700;letter-spacing:.16em}
+.ticket b{display:block;font:750 34px/1.05 var(--display);margin:34px 0 12px}
+.ticket .stub{border-top:2px dashed currentColor;display:flex;justify-content:space-between;font-weight:700}
+.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.offer{background:var(--surface);border:1px dashed var(--accent);border-radius:16px;padding:16px 20px;display:grid}
+.offer strong{font:600 19px var(--display)}
+.offer span,.note{color:var(--muted);font-size:14px}
+#search{display:block;width:100%;margin-top:40px;padding:13px 18px;font:400 16px var(--body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 26px}
+.chip{font:600 14px var(--body);padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+#events h2{font-size:30px;margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.art{height:150px;position:relative;display:grid;place-items:center;font-size:58px}
+.badge{position:absolute;top:12px;left:12px;background:var(--surface);color:var(--accent);font:700 12px var(--body);padding:5px 11px;border-radius:999px}
+.cb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ct{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.ct h3{font-size:20px}.ct span{font-weight:700;font-size:15px;white-space:nowrap;color:var(--accent)}
+.cb p{color:var(--muted);font-size:14px;flex:1}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:600;border-top:1px solid var(--line);padding-top:10px}
+dialog{background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:20px;padding:28px;width:min(460px,calc(100% - 32px))}
+dialog::backdrop{background:rgb(10 8 20/.55)}
+dialog h3{font-size:26px}dialog ul{padding-left:20px;display:grid;gap:8px;margin:18px 0 22px}
+footer{margin-top:64px;border-top:1px solid var(--line);text-align:center;font-size:14px;color:var(--muted)}
+footer .wrap{display:grid;gap:8px;padding-block:32px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.hero{grid-template-columns:1fr;padding:36px 22px}.offers,.grid{grid-template-columns:1fr}nav{gap:16px;order:3;width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<header><div class="wrap">
+  <a class="logo" href="#home">Event<span>ify</span></a>
+  <nav aria-label="Main"><a href="#home">Home</a><a href="#events">Events</a><a href="#offers">Offers</a><a href="#contact">Contact</a></nav>
+  <button class="btn ghost" id="login">Login</button>
+</div></header>
+
+<main class="wrap">
+  <section class="hero" id="home">
+    <div>
+      <span class="eyebrow">Discover. Book. Show up.</span>
+      <h1>Find the Best Events Happening Near You</h1>
+      <p>Concerts, tech meetups, comedy nights, workshops and festivals in one place. Pick an event and book your seat in seconds.</p>
+      <a class="btn" href="#events">Explore events</a>
+    </div>
+    <div class="ticket" aria-hidden="true">
+      <div><small>ADMIT ONE</small><b>Your next great night out</b></div>
+      <div class="stub"><span>Eventify</span><span>Seat A 12</span></div>
+    </div>
+  </section>
+
+  <section class="offers" id="offers" aria-label="Current offers">
+    <div class="offer"><strong>Flat 20% OFF</strong><span>On your first booking</span></div>
+    <div class="offer"><strong>Group Pass</strong><span>Book 4 tickets, pay for 3</span></div>
+    <div class="offer"><strong>Student Special</strong><span>Up to 30% off on workshops</span></div>
+  </section>
+
+  <input id="search" type="search" placeholder="Search events or cities" aria-label="Search events or cities">
+  <div class="chips" id="chips" aria-label="Categories"></div>
+
+  <section id="events">
+    <h2>Popular events near you</h2>
+    <p class="note" id="count"></p>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<dialog id="dlg">
+  <h3 id="dt"></h3>
+  <ul id="ds"></ul>
+  <form method="dialog"><button class="btn">Close</button></form>
+</dialog>
+
+<footer id="contact"><div class="wrap">
+  <p class="brand">Event<span>ify</span></p>
+  <p>Every event worth leaving home for. Support: help@eventify.demo</p>
+  <p>&copy; 2026 Eventify. Demo website with sample events.</p>
+</div></footer>
+
+<script>
+const P=[
+["Indie Nights Live","Music","🎸","#f8c9c6","Featured","₹799","Bengaluru","Four independent bands on one open-air stage.","Sat, 9 Jan 2027, 7:00 PM"],
+["DevConnect Meetup","Tech","💻","#cfe0f5","Free","Free","Hyderabad","Talks and networking for developers and founders.","Sun, 10 Jan 2027, 10:00 AM"],
+["Open Mic Comedy","Comedy","🎤","#f5e6b8","Selling fast","₹349","Mumbai","Ten comics, five minutes each, one headliner.","Fri, 15 Jan 2027, 8:30 PM"],
+["Pottery for Beginners","Workshops","🏺","#ecd9cc","20% OFF","₹1,199","Pune","Shape and glaze your first bowl with a studio potter.","Sat, 16 Jan 2027, 11:00 AM"],
+["City Half Marathon","Sports","🏃","#cfe8d8","New","₹599","Delhi","A 21 km morning route with a 5 km fun run.","Sun, 24 Jan 2027, 6:00 AM"],
+["Street Food Festival","Food","🍜","#e4dcf7","Weekend","₹199","Chennai","Forty stalls, live cooking and music till late.","Sat, 30 Jan 2027, 4:00 PM"]];
+const $=id=>document.getElementById(id);
+function show(t,lines){$('dt').textContent=t;$('ds').replaceChildren(...lines.map(s=>Object.assign(document.createElement('li'),{textContent:s})));$('dlg').showModal()}
+let cat='All';
+function render(){
+  const q=$('search').value.trim().toLowerCase();
+  const L=P.filter(p=>(cat==='All'||p[1]===cat)&&[p[0],p[1],p[6],p[7]].join(' ').toLowerCase().includes(q));
+  $('count').textContent=L.length?`Showing ${L.length} upcoming event${L.length>1?'s':''}`:'No events match. Try another word or category.';
+  $('grid').replaceChildren(...L.map(p=>{const a=document.createElement('article');a.className='card';
+    a.innerHTML=`<div class="art" style="background:radial-gradient(circle at 30% 25%,#fff 0,${p[3]} 70%)"><span class="badge">${p[4]}</span><span aria-hidden="true">${p[2]}</span></div><div class="cb"><div class="ct"><h3>${p[0]}</h3><span>${p[5]}</span></div><p>${p[7]}</p><div class="meta"><span>📍 ${p[6]}</span><span>${p[8].split(',').slice(0,2).join(',')}</span></div><button class="btn ghost">View event</button></div>`;
+    a.querySelector('button').onclick=()=>show(p[0],[p[7],'When: '+p[8],'Where: '+p[6],'Price: '+p[5],'This is a sample event. Booking opens once you connect your own backend.']);return a}));
+}
+['All',...P.map(p=>p[1])].forEach(c=>{const b=Object.assign(document.createElement('button'),{className:'chip',textContent:c,type:'button'});
+  b.setAttribute('aria-pressed',c==='All');
+  b.onclick=()=>{cat=c;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));render()};
+  $('chips').append(b)});
+$('search').oninput=render;
+$('login').onclick=()=>show('Login',['This is a demo site. Connect your own sign-in here when you launch.']);
+render();
+</script>
+
+</body></html>
